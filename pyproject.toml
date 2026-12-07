@@ -9,6 +9,9 @@ description = "Translator for the configuration language of variant 12"
 requires-python = ">=3.10"
 dependencies = ["lark==1.3.1", "simplejson==3.20.2"]
 
+[project.scripts]
+config12 = "config_lang.__main__:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
