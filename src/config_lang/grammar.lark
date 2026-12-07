@@ -1,0 +1,24 @@
+start: declaration* value
+declaration: NAME _IS value
+
+?value: NUMBER -> number
+      | dictionary
+      | reference
+
+dictionary: _LBRACE entry* _RBRACE
+entry: NAME _EQUAL value
+reference: _OPEN_REFERENCE NAME _CLOSE_REFERENCE
+
+NAME: /[A-Z]+/
+NUMBER: /\d*\.\d+/
+COMMENT: /\/\/[^\r\n]*/
+_IS: "is"
+_LBRACE: "{"
+_RBRACE: "}"
+_EQUAL: "="
+_OPEN_REFERENCE: ".["
+_CLOSE_REFERENCE: "]."
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
